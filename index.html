@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vargos Motor – Bengkel Terpercaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #E85C13;
+      --dark: #111111;
+      --card-bg: #1a1a1a;
+      --muted: #888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: #e8e8e8;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+    .accent { color: var(--orange); }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 12px 28px;
+      transition: opacity 0.2s, transform 0.15s;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-primary:hover { opacity: 0.87; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid var(--orange);
+      color: var(--orange);
+      border-radius: 6px;
+      padding: 11px 26px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--orange); color: #fff; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--orange); transform: translateY(-3px); }
+    .section-tag {
+      display: inline-block;
+      background: rgba(232,92,19,0.15);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,92,19,0.3);
+      margin-bottom: 12px;
+    }
+    .nav-link {
+      color: #ccc;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .nav-link:hover { color: var(--orange); }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .divider { border-top: 1px solid #222; }
+    .icon-box {
+      width: 48px; height: 48px;
+      background: rgba(232,92,19,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .hero-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,92,19,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .stars { color: #f5a623; font-size: 15px; letter-spacing: 2px; }
+    #modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    #modal-overlay.open { display: flex; }
+    #modal-box {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #111;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      color: #e8e8e8;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--orange); }
+    select option { background: #1a1a1a; }
+    label { font-size: 13px; font-weight: 500; color: #aaa; margin-bottom: 5px; display: block; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: #1f1f1f;
+      border: 1px solid var(--orange);
+      color: #e8e8e8;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 9999;
+    }
+    .faq-item { border-bottom: 1px solid #222; }
+    .faq-answer { display: none; }
+    .faq-answer.open { display: block; }
+    .faq-icon { transition: transform 0.25s; }
+    .faq-icon.rotate { transform: rotate(45deg); }
+    @media (max-width: 640px) {
+      .hero-glow { width: 300px; height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-[#111] border-b border-[#1e1e1e]">
+  <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+    <a href="#home" class="bebas text-2xl tracking-widest">
+      Vargos<span class="accent"> Motor</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="nav-link" href="#layanan">Layanan</a>
+      <a class="nav-link" href="#keunggulan">Keunggulan</a>
+      <a class="nav-link" href="#harga">Harga</a>
+      <a class="nav-link" href="#testimoni">Testimoni</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+    </div>
+    <div class="hidden md:block">
+      <button class="btn-primary" onclick="openModal()">Booking Servis</button>
+    </div>
+    <button id="hamburger" class="md:hidden text-2xl" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div id="mobile-menu" class="flex-col gap-4 px-5 pb-4 md:hidden bg-[#111]">
+    <a class="nav-link block" href="#layanan" onclick="toggleMobileMenu()">Layanan</a>
+    <a class="nav-link block" href="#keunggulan" onclick="toggleMobileMenu()">Keunggulan</a>
+    <a class="nav-link block" href="#harga" onclick="toggleMobileMenu()">Harga</a>
+    <a class="nav-link block" href="#testimoni" onclick="toggleMobileMenu()">Testimoni</a>
+    <a class="nav-link block" href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+    <button class="btn-primary w-full" onclick="openModal(); toggleMobileMenu()">Booking Servis</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="relative pt-24 pb-20 overflow-hidden min-h-[90vh] flex items-center">
+  <div class="hero-glow"></div>
+  <div class="max-w-6xl mx-auto px-5 relative z-10 w-full">
+    <div class="max-w-2xl">
+      <div class="section-tag mb-4">🔧 Bengkel Resmi & Terpercaya</div>
+      <h1 class="text-6xl md:text-8xl leading-none mb-5">
+        MOTOR SEHAT,<br/><span class="accent">PERJALANAN</span><br/>LANCAR
+      </h1>
+      <p class="text-[#aaa] text-lg mb-8 max-w-xl leading-relaxed">
+        Spesialis servis, bore up, tune up, dan perbaikan semua jenis motor. Mekanik berpengalaman, sparepart original, harga transparan — siap layani kamu setiap hari.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button class="btn-primary" onclick="openModal()">🗓 Booking Sekarang</button>
+        <a href="#layanan" class="btn-outline">Lihat Layanan</a>
+      </div>
+    </div>
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="card">
+        <div class="stat-number" id="stat-pelanggan">0</div>
+        <div class="text-sm text-[#888] mt-1">Pelanggan Puas</div>
+      </div>
+      <div class="card">
+        <div class="stat-number" id="stat-tahun">0</div>
+        <div class="text-sm text-[#888] mt-1">Tahun Pengalaman</div>
+      </div>
+      <div class="card">
+        <div class="stat-number" id="stat-mekanik">0</div>
+        <div class="text-sm text-[#888] mt-1">Mekanik Profesional</div>
+      </div>
+      <div class="card">
+        <div class="stat-number" id="stat-garansi">0</div>
+        <div class="text-sm text-[#888] mt-1">Hari Garansi Servis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan" class="py-20 border-t border-[#1e1e1e]">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <div class="section-tag">Layanan Kami</div>
+      <h2 class="text-5xl md:text-6xl mt-2">APA YANG KAMI KERJAKAN</h2>
+      <p class="text-[#888] mt-3 max-w-xl mx-auto">Semua kebutuhan perawatan dan perbaikan motor tersedia dalam satu tempat</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5" id="layanan-grid"></div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" class="py-20 bg-[#141414] border-y border-[#1e1e1e]">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="section-tag">Kenapa Kami?</div>
+        <h2 class="text-5xl md:text-6xl mt-2 mb-6">LEBIH DARI<br/>SEKADAR BENGKEL</h2>
+        <p class="text-[#aaa] mb-8 leading-relaxed">
+          Kami bukan sekadar bengkel biasa. Dengan teknisi bersertifikat, peralatan modern, dan komitmen pada kualitas — setiap motor yang masuk bengkel kami keluar dalam kondisi terbaik.
+        </p>
+        <div class="space-y-5" id="keunggulan-list"></div>
+      </div>
+      <div class="card p-6 space-y-4">
+        <div class="text-xs uppercase tracking-widest text-[#555] mb-2 bebas text-lg">Status Bengkel Hari Ini</div>
+        <div class="flex items-center gap-2 mb-1">
+          <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+          <span class="text-green-400 text-sm font-medium">Buka — Siap Melayani</span>
+        </div>
+        <div class="divider"></div>
+        <div id="progress-area" class="space-y-4 mt-3"></div>
+        <div class="divider mt-2"></div>
+        <p class="text-xs text-[#555]">Data antrian diperbarui otomatis · Senin–Sabtu 07.00–18.00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga" class="py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <div class="section-tag">Paket Servis</div>
+      <h2 class="text-5xl md:text-6xl mt-2">HARGA JELAS,<br/>TANPA KEJUTAN</h2>
+      <p class="text-[#888] mt-3 max-w-md mx-auto">Transparansi biaya adalah prioritas kami. Kamu tahu berapa yang akan dibayar sebelum servis dimulai.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6" id="harga-grid"></div>
+    <p class="text-center text-[#555] text-sm mt-8">*Harga belum termasuk sparepart jika diperlukan penggantian. Estimasi sparepart akan dikonfirmasi dulu.</p>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="py-20 bg-[#141414] border-y border-[#1e1e1e]">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <div class="section-tag">Testimoni</div>
+      <h2 class="text-5xl md:text-6xl mt-2">KATA PELANGGAN KAMI</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5" id="testimoni-grid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <div class="section-tag">FAQ</div>
+      <h2 class="text-5xl md:text-6xl mt-2">PERTANYAAN UMUM</h2>
+    </div>
+    <div id="faq-list" class="space-y-0"></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="py-20 border-t border-[#1e1e1e]">
+  <div class="max-w-3xl mx-auto px-5 text-center">
+    <h2 class="text-5xl md:text-7xl mb-4">MOTOR BERMASALAH?<br/><span class="accent">KAMI SIAP!</span></h2>
+    <p class="text-[#888] mb-8 text-lg">Jangan tunggu kerusakan makin parah. Booking servis sekarang dan bawa motor kamu ke tangan yang tepat.</p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <button class="btn-primary text-lg px-10 py-4" onclick="openModal()">🗓 Booking Servis</button>
+      <a href="https://wa.me/6282217173533" class="btn-outline text-lg px-10 py-4">📱 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-[#1e1e1e] py-10">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <div class="bebas text-2xl mb-3">Vargos<span class="accent"> Motor</span></div>
+        <p class="text-[#888] text-sm leading-relaxed">Bengkel motor terpercaya dengan pengalaman lebih dari 10 tahun. Kepuasan kamu adalah prioritas kami.</p>
+      </div>
+      <div>
+        <div class="font-semibold mb-3 text-sm uppercase tracking-wider text-[#555]">Jam Operasional</div>
+        <p class="text-[#aaa] text-sm">Senin – Sabtu: 07.00 – 18.00</p>
+        <p class="text-[#aaa] text-sm">Minggu: 08.00 – 14.00</p>
+        <p class="text-green-400 text-sm mt-2 font-medium">● Buka Hari Ini</p>
+      </div>
+      <div>
+        <div class="font-semibold mb-3 text-sm uppercase tracking-wider text-[#555]">Kontak</div>
+        <p class="text-[#aaa] text-sm">📍 Jl. UMY, Gamping, Yogyakarta</p>
+        <p class="text-[#aaa] text-sm mt-1">📞 (0274) 812-3456</p>
+        <p class="text-[#aaa] text-sm mt-1">📱 0822-1717-3533 (WhatsApp)</p>
+      </div>
+    </div>
+    <div class="divider pt-6 text-center">
+      <p class="text-[#555] text-sm">© 2025 Vargos Motor. Semua hak dilindungi.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div id="modal-overlay" onclick="closeModalOutside(event)">
+  <div id="modal-box">
+    <button onclick="closeModal()" class="absolute top-4 right-5 text-[#888] hover:text-white text-xl font-bold">✕</button>
+    <h3 class="bebas text-3xl mb-1">BOOKING SERVIS</h3>
+    <p class="text-[#888] text-sm mb-6">Isi form di bawah — kami akan konfirmasi via WhatsApp.</p>
+    <div class="space-y-4">
+      <div>
+        <label>Nama Lengkap</label>
+        <input type="text" id="f-nama" placeholder="Budi Santoso"/>
+      </div>
+      <div>
+        <label>Nomor HP / WhatsApp</label>
+        <input type="tel" id="f-hp" placeholder="0812-xxxx-xxxx"/>
+      </div>
+      <div>
+        <label>Jenis Motor</label>
+        <input type="text" id="f-motor" placeholder="Honda Beat 2022"/>
+      </div>
+      <div>
+        <label>Jenis Layanan</label>
+        <select id="f-layanan">
+          <option value="">-- Pilih Layanan --</option>
+          <option>Servis Ringan</option>
+          <option>Servis Besar</option>
+          <option>Ganti Oli</option>
+          <option>Tune-Up & Karburator</option>
+          <option>Perbaikan Rem</option>
+          <option>Kelistrikan</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div>
+        <label>Tanggal Booking</label>
+        <input type="date" id="f-tanggal"/>
+      </div>
+      <div>
+        <label>Keluhan / Catatan Tambahan</label>
+        <textarea id="f-catatan" rows="3" placeholder="Ceritakan masalah motor kamu..."></textarea>
+      </div>
+      <button class="btn-primary w-full text-center mt-2" onclick="submitBooking()">Kirim Booking ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✅ Booking berhasil dikirim! Kami akan konfirmasi via WhatsApp segera.</div>
+
+<script src="main.js"></script>
+</body>
+</html>
